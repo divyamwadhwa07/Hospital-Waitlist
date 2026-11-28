@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Appointment Waitlist Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Patient Appointment Waitlist Manager</h1>
+        <p>Register patients and manage available appointments.</p>
+    </header>
+    <nav>
+        <a href="#registration">Registration</a>
+        <a href="#schedule">Provider Schedule</a>
+        <a href="#dashboard">Staff Dashboard</a>
+    </nav>
+    <main>
+        <section id="registration">
+            <h2>Waitlist Registration</h2>
+            <form id="patientForm">
+                <label for="name">Patient Name</label>
+                <input id="name" required>
+                <label for="doctor">Preferred Doctor</label>
+                <select id="doctor">
+                    <option>Dr. Sharma</option>
+                    <option>Dr. Singh</option>
+                    <option>Dr. Verma</option>
+                </select>
+                <label for="priority">Priority (assigned by staff)</label>
+                <select id="priority">
+                    <option>Normal</option>
+                    <option>High</option>
+                </select>
+                <button type="submit">Join Waitlist</button>
+            </form>
+        </section>
+        <section id="schedule">
+            <h2>Provider Schedule</h2>
+            <p>Sample appointment slots for one clinic day. Release a slot when an appointment is cancelled.</p>
+            <div class="table-wrap"><table>
+                <thead><tr><th>Doctor</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="slots">
+                    <tr><td>Dr. Sharma</td><td>10:00 AM</td><td>Booked</td><td><button class="red" onclick="releaseSlot(this)">Release Slot</button></td></tr>
+                    <tr><td>Dr. Singh</td><td>11:00 AM</td><td>Booked</td><td><button class="red" onclick="releaseSlot(this)">Release Slot</button></td></tr>
+                    <tr><td>Dr. Verma</td><td>12:00 PM</td><td>Booked</td><td><button class="red" onclick="releaseSlot(this)">Release Slot</button></td></tr>
+                </tbody>
+            </table></div>
+        </section>
+        <section id="dashboard">
+            <h2>Staff Dashboard</h2>
+            <p>High priority patients are matched first, followed by registration order.</p>
+            <div class="table-wrap"><table>
+                <thead><tr><th>Patient</th><th>Doctor</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="waitlist"></tbody>
+            </table></div>
+            <h3>Notifications</h3>
+            <p id="message" role="status">No updates yet.</p>
+        </section>
+    </main>
+    <footer>Patient Appointment Waitlist Manager | Student Project</footer>
+    <script src="script.js"></script>
+</body>
+</html>

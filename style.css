@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f7faf7; color: #294536; font-size: 15px; }
+header { background: #315c43; color: white; padding: 24px 16px; text-align: center; }
+h1 { font-size: 26px; margin: 0 0 10px; }
+header p { margin: 0; }
+nav { background: white; border-bottom: 1px solid #b9cabb; padding: 15px; text-align: center; }
+nav a { color: #315c43; margin: 8px 14px; display: inline-block; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+main { max-width: 960px; margin: 24px auto; padding: 0 15px; }
+section { background: white; border: 1px solid #b9cabb; padding: 20px; margin-bottom: 20px; }
+h2 { font-size: 20px; margin-top: 0; border-bottom: 1px solid #b9cabb; padding-bottom: 12px; }
+label { display: block; margin: 12px 0 6px; }
+input, select { display: block; width: 100%; max-width: 420px; padding: 10px; border: 1px solid #aabcae; background: white; color: #294536; font: inherit; }
+button { background: #41684e; color: white; border: none; padding: 9px 13px; cursor: pointer; font: inherit; }
+form button { margin-top: 16px; }
+button.red { background: #914848; }
+button:hover { opacity: .85; }
+button:disabled { opacity: .5; cursor: default; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; border: 1px solid #b9cabb; padding: 10px; }
+th { background: #e7efe8; }
+td button { margin: 2px; }
+.table-wrap { overflow-x: auto; }
+#message { background: #e7efe8; padding: 12px; border-left: 3px solid #41684e; }
+footer { text-align: center; padding: 18px; background: #315c43; color: white; }
