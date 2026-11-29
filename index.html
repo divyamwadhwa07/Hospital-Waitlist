@@ -1,65 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
+    
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Patient Appointment Waitlist Manager</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <header>
         <h1>Patient Appointment Waitlist Manager</h1>
-        <p>Register patients and manage available appointments.</p>
+        <p>Request appointments and manage the clinic schedule.</p>
     </header>
-    <nav>
-        <a href="#registration">Registration</a>
-        <a href="#schedule">Provider Schedule</a>
-        <a href="#dashboard">Staff Dashboard</a>
-    </nav>
+
     <main>
-        <section id="registration">
-            <h2>Waitlist Registration</h2>
-            <form id="patientForm">
-                <label for="name">Patient Name</label>
-                <input id="name" required>
-                <label for="doctor">Preferred Doctor</label>
-                <select id="doctor">
-                    <option>Dr. Sharma</option>
-                    <option>Dr. Singh</option>
-                    <option>Dr. Verma</option>
-                </select>
-                <label for="priority">Priority (assigned by staff)</label>
-                <select id="priority">
-                    <option>Normal</option>
-                    <option>High</option>
-                </select>
-                <button type="submit">Join Waitlist</button>
-            </form>
+        <p id="message" class="notice" role="status" aria-live="polite">
+            Sign in to continue.
+        </p>
+
+        <section id="loginView">
+            <h2>Sign in</h2>
+            <p class="demo-warning">
+                Demo only: sign-in and browser storage are not secure enough for real patient information.
+            </p>
+
+            <div class="login-grid">
+                <form id="patientLoginForm" class="panel">
+                    <h3>Patient login</h3>
+                    <label for="patientLoginName">Your name</label>
+                    <input id="patientLoginName" type="text" autocomplete="name" required>
+                    <button type="submit">Continue as patient</button>
+                </form>
+
+                <form id="staffLoginForm" class="panel">
+                    <h3>Staff login</h3>
+                    <label for="staffUsername">Username</label>
+                    <input id="staffUsername" type="text" autocomplete="username" required>
+
+                    <label for="staffPassword">Password</label>
+                    <input id="staffPassword" type="password" autocomplete="current-password" required>
+
+                    <button type="submit">Sign in as staff</button>
+                    <p class="hint">Demo credentials: staff / 123</p>
+                </form>
+            </div>
         </section>
-        <section id="schedule">
-            <h2>Provider Schedule</h2>
-            <p>Sample appointment slots for one clinic day. Release a slot when an appointment is cancelled.</p>
-            <div class="table-wrap"><table>
-                <thead><tr><th>Doctor</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
-                <tbody id="slots">
-                    <tr><td>Dr. Sharma</td><td>10:00 AM</td><td>Booked</td><td><button class="red" onclick="releaseSlot(this)">Release Slot</button></td></tr>
-                    <tr><td>Dr. Singh</td><td>11:00 AM</td><td>Booked</td><td><button class="red" onclick="releaseSlot(this)">Release Slot</button></td></tr>
-                    <tr><td>Dr. Verma</td><td>12:00 PM</td><td>Booked</td><td><button class="red" onclick="releaseSlot(this)">Release Slot</button></td></tr>
-                </tbody>
-            </table></div>
+
+        <section id="patientView" class="hidden">
+            <div class="view-heading">
+                <div>
+                    <h2>Patient page</h2>
+                    <p id="patientWelcome"></p>
+                </div>
+                <button class="secondary" type="button" data-logout>Log out</button>
+            </div>
+
+            <section class="panel">
+                <h3>Join the waitlist</h3>
+                <p>Send an appointment request. Staff will assign an available time.</p>
+
+                <form id="patientRequestForm">
+                    <label for="preferredDoctor">Preferred doctor</label>
+                    <select id="preferredDoctor" required>
+                        <option value="Dr. Sharma">Dr. Sharma</option>
+                        <option value="Dr. Singh">Dr. Singh</option>
+                        <option value="Dr. Verma">Dr. Verma</option>
+                    </select>
+                    <button type="submit">Send appointment request</button>
+                </form>
+            </section>
+
+            <section class="panel">
+                <h3>My appointment requests</h3>
+                <p>Check your request status and any time assigned by staff.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Preferred doctor</th>
+                                <th>Status</th>
+                                <th>Appointment</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientAppointments"></tbody>
+                    </table>
+                </div>
+            </section>
         </section>
-        <section id="dashboard">
-            <h2>Staff Dashboard</h2>
-            <p>High priority patients are matched first, followed by registration order.</p>
-            <div class="table-wrap"><table>
-                <thead><tr><th>Patient</th><th>Doctor</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead>
-                <tbody id="waitlist"></tbody>
-            </table></div>
-            <h3>Notifications</h3>
-            <p id="message" role="status">No updates yet.</p>
+
+        <section id="staffView" class="hidden">
+            <div class="view-heading">
+                <div>
+                    <h2>Staff workspace</h2>
+                    <p id="staffWelcome"></p>
+                </div>
+                <button class="secondary" type="button" data-logout>Log out</button>
+            </div>
+
+            <section class="panel">
+                <h3>Provider schedule</h3>
+                <p>Assign available times to requests. Release an appointment to return its request to the waitlist.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Doctor</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Patient</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="slots"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h3>Appointment requests</h3>
+                <p>Review patient requests and allot an available appointment time.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Preferred doctor</th>
+                                <th>Status</th>
+                                <th>Assign appointment</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffRequests"></tbody>
+                    </table>
+                </div>
+            </section>
         </section>
     </main>
-    <footer>Patient Appointment Waitlist Manager </footer>
+
+    <footer>Patient Appointment Waitlist Manager | Student Project</footer>
     <script src="script.js"></script>
 </body>
 </html>
